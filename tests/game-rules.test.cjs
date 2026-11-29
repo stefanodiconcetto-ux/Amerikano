@@ -26,7 +26,7 @@ function context(){
   ShareService:{chooseContract:async()=>true,submitScore:async()=>true},
  };
  vm.createContext(ctx);
- for(const name of ['noOpenForContract','canChooseSharedContract','collabContractView','chooseSharedContract','saveRound','submitSharedScore'])vm.runInContext(extract(name),ctx);
+ for(const name of ['roundMultiplier','roundWinnerIndex','roundWinnerLabel','roundMultiplierLabel','noOpenForContract','canChooseSharedContract','collabContractView','chooseSharedContract','saveRound','submitSharedScore'])vm.runInContext(extract(name),ctx);
  return ctx;
 }
 test('Bitiş: perdente automaticamente non aperto, vincitore no',()=>{
@@ -39,6 +39,36 @@ test('Bitiş: perdente automaticamente non aperto, vincitore no',()=>{
  assert.equal(c.noOpenForContract(2,false,undefined),undefined);
  assert.equal(c.noOpenForContract(2,false,true),true);
  assert.equal(c.noOpenForContract(2,false,false),false);
+});
+test('Coppie e Jolly: quattro combinazioni, penalità escluse e previsione uguale al salvataggio',()=>{
+ for(const contract of [1,15])for(const jokerClose of [false,true]){
+  const c=context(),expected=(contract===15?2:1)*(jokerClose?2:1);
+  c.state.rounds=[];c.draft={contract,jokerClose,winner:0,scores:{1:'47',2:'30'},infractions:{1:1},discardTakes:{},didNotOpen:{}};
+  c.persist=()=>{};c.resetDraft=()=>{};c.render=()=>{};c.alignGameTop=()=>{};c.evFreeChoice=()=>false;
+  vm.runInContext(extract('totals'),c);
+  const preview=c.totals(true).find(x=>x.i===1).round;
+  c.saveRound();const round=c.state.rounds[0];
+  assert.equal(round.scoreMultiplier,expected);
+  assert.equal(round.results[1].total,47*expected+50);
+  assert.equal(round.results[1].total,preview);
+  assert.equal(round.results[0].total,0);
+ }
+});
+test('Vincitore esplicito da risultato o indice; mai dedotto dal punteggio zero',()=>{
+ const c=context();
+ assert.equal(c.roundWinnerIndex({winner:1,results:[{total:0},{total:0}]}),1);
+ assert.equal(c.roundWinnerIndex({results:[{winner:true},{total:0}]}),0);
+ assert.equal(c.roundWinnerIndex({results:[{total:0},{total:30}]}),null);
+ assert.equal(c.roundWinnerIndex({results:[{winner:true},{winner:true}]}),null);
+ assert.match(c.roundWinnerLabel({winner:1,results:[{},{}]},['Anna','Bruno']),/Vinta da.*Bruno/);
+});
+test('Cronologia: nomi reali e vincitore visibile, anche con solo indice storico',()=>{
+ const c=context();c.state.rounds=[{contract:1,winner:1,results:[{total:0},{total:0},{total:20}]}];
+ c.canEditSavedRounds=()=>false;c.tip=()=>'';c.winnerWord=()=> 'Vincitore';c.undoButton=()=>'';
+ vm.runInContext(extract('historyView'),c);
+ const html=c.historyView();assert.match(html,/Vinta da.*Bruno/);
+ assert.equal((html.match(/winner-mark/g)||[]).length,1);
+ assert.doesNotMatch(html,/player-short|<b>G[1-5]<\/b>/);
 });
 test('Mani mancanti visibili fuori turno, disabilitate per gli altri',()=>{
  const c=context(),html=c.collabContractView();
@@ -87,8 +117,8 @@ test('Statistiche: Bitiş storico inferito, aperture sconosciute delle altre man
 test('PWA: asset aggiornati e cache offline della nuova versione',()=>{
  const html=fs.readFileSync(__dirname+'/../index.html','utf8');
  const sw=fs.readFileSync(__dirname+'/../sw.js','utf8');
- for(const file of ['styles.css','analytics.js','app.js'])assert.ok(html.includes('./'+file+'?v=20261116-mani-bitish-v1'),file);
- assert.match(sw,/offline-network-first-v7/);
+ for(const file of ['styles.css','analytics.js','app.js'])assert.ok(html.includes('./'+file+'?v=20261129-round-rules-v1'),file);
+ assert.match(sw,/offline-network-first-v8/);
 });
 test('Bitiş sul pannello amministratore: un punto senza selezionare vincitore marca non aperto',async()=>{
  const c=context(),args=[];

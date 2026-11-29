@@ -1,6 +1,6 @@
 # Amerikano
 
-Versione web 1.9.36 del segnapunti Amerikano, preparata per GitHub Pages.
+Versione web 1.9.42 del segnapunti Amerikano, preparata per GitHub Pages.
 
 ## Attivazione
 
@@ -15,3 +15,13 @@ Dopo il primo caricamento completo, l'app funziona offline; il cloud richiede re
 Contiene soltanto asset web: nessuna chiave di firma Android, backup personale o credenziale privilegiata. La chiave Supabase pubblica ha ruolo anon. Nessun dato del cloud è incluso nella cache offline.
 
 Origine: amerikano-segnapunti, commit 15752bce84c1bc42f462a07a7ee4153b8784d4aa. Verifica locale: 178 test app e 4 test Pages superati. Installazione su dispositivi e multiplayer sul dominio pubblicato non ancora verificati.
+
+## Correzioni 1.9.42 — 29 novembre 2026
+
+- Mani mancanti evidenziate per tutti; selezione riservata al giocatore di turno.
+- Bitiş: chi perde risulta automaticamente non aperto.
+- Cronologia con nomi reali e vincitore esplicito; dettaglio archivio con etichetta del vincitore.
+- Coppie ×2 e Jolly ×2 si cumulano (×4); le penalità restano 50 punti ciascuna.
+- I totali storici restano quelli registrati, comprese le compensazioni manuali.
+
+Verifica locale: `node --test tests/*.cjs`. Sito statico, nessuna compilazione o dipendenza aggiuntiva: `python -m http.server 8090`. I calcoli condivisi richiedono anche le RPC aggiornate, conservate con ripristino nel repository privato `amerikano-app`, `supabase/fixes/cumulative-pairs-joker.sql`.
