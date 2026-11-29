@@ -71,6 +71,11 @@ input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(241,199,11
 .contract-card.selected { background: rgba(241,199,110,.14); border-color: var(--accent); }
 .contract-card.done { opacity: .38; cursor: default; }
 .contract-card.locked { opacity: .42; }
+.contract-card.pending { border-color: var(--accent); background: rgba(241,199,110,.08); }
+.contract-card.pending:disabled { opacity: 1; cursor: default; }
+.contract-card.read-only { cursor: default; }
+.contract-card .contract-status { display: block; margin-top: 7px; font-size: 11px; font-weight: 700; color: var(--accent); }
+.contract-card.done .contract-status { color: var(--muted); }
 .winner-help { display: flex; justify-content: space-between; gap: 12px; margin: 16px 0 10px; padding: 11px 12px; border-radius: 13px; background: rgba(99,201,149,.09); border: 1px solid rgba(99,201,149,.25); }
 .winner-help span { color: var(--muted); font-size: 12px; text-align: right; }
 .score-list { display: grid; gap: 11px; }
@@ -284,15 +289,16 @@ input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(241,199,11
   .final-panel .avatar.small { width: 32px; height: 32px; }
   .final-panel .rank-score { font-size: 18px; }
   .final-panel .primary { margin-top: 9px !important; padding: 12px 16px; }
-  .history-wrap { overflow-x: visible; width: 100%; }
+  .history-wrap { overflow-x: auto; width: 100%; }
   .history-legend { display: flex; flex-wrap: wrap; gap: 5px 10px; margin: 2px 0 12px; color: var(--muted); font-size: 11px; }
   .history-legend span { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
   .history-legend b { color: var(--accent); }
-  .history-row { min-width: 0; width: 100%; grid-template-columns: 78px repeat(var(--players),minmax(0,1fr)); gap: 2px; padding: 9px 0; font-size: 12px; }
+  .history-row { min-width: 440px; width: 100%; grid-template-columns: 136px repeat(var(--players),minmax(60px,1fr)); gap: 4px; padding: 9px 0; font-size: 14px; }
   .history-row.header { font-size: 10px; }
   .history-player,.history-score { min-width: 0; overflow: hidden; }
-  .player-full,.contract-title { display: none; }
-  .player-short { display: inline; }
+  .contract-title { display: none; }
+  .player-full { display: inline; overflow-wrap: anywhere; }
+  .player-short { display: none; }
   .contract-number { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.07); color: var(--accent); }
   .history-score { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1px; }
   .penalty-dot { width: 100%; margin: 2px 0 0; padding: 1px 2px; font-size: 8px; }
@@ -1285,3 +1291,7 @@ button.override-action.is-active:hover {
 .open-games-head-actions #open-games-refresh{min-width:44px;min-height:44px}
 .open-games-empty{margin:10px 0 4px;line-height:1.45}
 @media(max-width:420px){.open-games-head{align-items:start}.open-games-head-actions{max-width:100%}.open-games-head h3{font-size:17px}}
+
+.round-winner-label,.round-multiplier { display:block; margin-top:.35rem; font-size:.875rem; overflow-wrap:anywhere; }
+.round-winner-label { color:var(--accent); font-weight:700; }
+.history-player { text-transform:none; overflow-wrap:anywhere; }
