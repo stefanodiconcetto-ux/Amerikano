@@ -60,13 +60,13 @@ test('Vincitore esplicito da risultato o indice; mai dedotto dal punteggio zero'
  assert.equal(c.roundWinnerIndex({results:[{winner:true},{total:0}]}),0);
  assert.equal(c.roundWinnerIndex({results:[{total:0},{total:30}]}),null);
  assert.equal(c.roundWinnerIndex({results:[{winner:true},{winner:true}]}),null);
- assert.match(c.roundWinnerLabel({winner:1,results:[{},{}]},['Anna','Bruno']),/Vinta da.*Bruno/);
+ assert.match(c.roundWinnerLabel({winner:1,results:[{},{}]},['Anna','Bruno']),/🏆 Bruno/);
 });
 test('Cronologia: nomi reali e vincitore visibile, anche con solo indice storico',()=>{
  const c=context();c.state.rounds=[{contract:1,winner:1,results:[{total:0},{total:0},{total:20}]}];
  c.canEditSavedRounds=()=>false;c.tip=()=>'';c.winnerWord=()=> 'Vincitore';c.undoButton=()=>'';
  vm.runInContext(extract('historyView'),c);
- const html=c.historyView();assert.match(html,/Vinta da.*Bruno/);
+ const html=c.historyView();assert.match(html,/🏆 Bruno/);
  assert.equal((html.match(/winner-mark/g)||[]).length,1);
  assert.doesNotMatch(html,/player-short|<b>G[1-5]<\/b>/);
 });

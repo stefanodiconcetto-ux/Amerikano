@@ -1293,5 +1293,6 @@ button.override-action.is-active:hover {
 @media(max-width:420px){.open-games-head{align-items:start}.open-games-head-actions{max-width:100%}.open-games-head h3{font-size:17px}}
 
 .round-winner-label,.round-multiplier { display:block; margin-top:.35rem; font-size:.875rem; overflow-wrap:anywhere; }
-.round-winner-label { color:var(--accent); font-weight:700; }
+.round-winner-label { color:inherit; font-size:11px; font-weight:400; line-height:1.35; margin-top:2px; }
+.round-winner-label strong { font-weight:inherit; }
 .history-player { text-transform:none; overflow-wrap:anywhere; }

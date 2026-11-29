@@ -309,7 +309,7 @@ function roundWinnerIndex(round){
  if(winners.length>1)return null;
  return Number.isInteger(round.winner)&&round.winner>=0&&round.winner<(round.results||[]).length?round.winner:null;
 }
-function roundWinnerLabel(round,players){const index=roundWinnerIndex(round);return index===null?'':`<span class="round-winner-label">🏆 ${lt('Vinta da','Won by','Kazanan')}: <strong>${esc(players[index]||'—')}</strong></span>`;}
+function roundWinnerLabel(round,players){const index=roundWinnerIndex(round);return index===null?'':`<span class="round-winner-label">🏆 ${esc(players[index]||'—')}</span>`;}
 function roundMultiplierLabel(round){const factor=Number(round.scoreMultiplier)||roundMultiplier(round.contract,round.jokerClose);return factor>1?`<span class="round-multiplier">${Number(round.contract)===15?'Coppie ×2':''}${Number(round.contract)===15&&round.jokerClose?' · ':''}${round.jokerClose?lt('Jolly ×2','Joker ×2','Joker ×2'):''} · ${lt('Punteggio','Score','Puan')} ×${factor}</span>`:'';}
 function totals(projected=false){
   return state.players.map((name,i)=>{
